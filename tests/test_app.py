@@ -10,6 +10,18 @@ def client():
         yield test_client
 
 
+def test_index_serves_html_page(client):
+    response = client.get('/')
+
+    assert response.status_code == 200
+    assert response.mimetype == 'text/html'
+    assert b'<html' in response.data
+
+
+def test_static_does_not_expose_source_files(client):
+    assert client.get(f'{app.app.static_url_path}/app.py').status_code == 404
+
+
 def test_set_rejects_out_of_range_mode(client):
     response = client.post('/api/set', json={'mode': 13})
 

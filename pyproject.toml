@@ -20,3 +20,7 @@ star61 = "server:main"
 
 [tool.setuptools]
 py-modules = ["app", "hid_controller", "server", "udev_setup"]
+packages = ["star61_static"]
+
+[tool.setuptools.package-data]
+star61_static = ["index.html"]

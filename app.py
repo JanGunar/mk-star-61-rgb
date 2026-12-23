@@ -6,7 +6,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from hid_controller import find_device, read_state, update_state
 
 
-app = Flask(__name__, static_folder=str(Path(__file__).parent))
+app = Flask(__name__, static_folder=str(Path(__file__).parent / 'star61_static'))
 VALUE_RANGES = {
     'mode': range(1, 13),
     'speed': range(0, 5),
