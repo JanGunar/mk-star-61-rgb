@@ -27,5 +27,29 @@ jobs:
       - name: Install project
         run: python -m pip install ".[test]"
 
+      # The pytest script, unlike `python -m pytest`, does not put the checkout
+      # on sys.path, so the tests import the installed package.
       - name: Run tests
-        run: python -m pytest -q
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t star61 .
+
+      - name: Start container
+        run: docker run -d --name star61 -p 127.0.0.1:8000:8000 star61
+
+      - name: Wait for health check
+        run: timeout 60 sh -c 'until curl -fsS http://127.0.0.1:8000/api/health; do sleep 2; done'
+
+      - name: Check index page
+        run: curl -fsS http://127.0.0.1:8000/ | grep -qi '<html'
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs star61
