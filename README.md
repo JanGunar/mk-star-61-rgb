@@ -68,13 +68,13 @@ Flask REST API
 ├── hid_controller.py              # HID discovery and communication
 ├── server.py                      # CLI entry point
 ├── udev_setup.py                  # Linux permission setup
-├── index.html                     # Frontend interface
+├── star61_static/index.html       # Frontend interface
 ├── tests/
-│   ├── conftest.py
 │   ├── test_app.py
 │   └── test_hid_controller.py
 ├── pyproject.toml
 ├── requirements.txt
+├── Dockerfile
 └── .github/workflows/ci.yml
 ```
 
@@ -139,6 +139,24 @@ star61 --host 0.0.0.0 --port 9000
 ```
 
 `--mock` runs the complete application without opening a physical HID device. It is useful for frontend development, demonstrations, and CI environments.
+
+## Docker
+
+Build the image:
+
+```bash
+docker build -t star61 .
+```
+
+Run the container:
+
+```bash
+docker run --rm -p 127.0.0.1:8000:8000 star61
+```
+
+Open <http://127.0.0.1:8000>.
+
+The container runs in mock mode and does not control a real keyboard.
 
 ## API
 

@@ -1,0 +1,11 @@
+.git
+.github
+.venv
+.pytest_cache
+__pycache__
+*.egg-info
+build
+tests
+screenshot.png
+Dockerfile
+.dockerignore
